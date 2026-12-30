@@ -9,6 +9,7 @@ const letter = document.querySelector('#letter');
 const replay = document.querySelector('#replay');
 const note = document.querySelector('#note');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const touch = matchMedia('(pointer: coarse)');
 const bloomPace = 1.9;
 const colors = ['#ffc7d2', '#f495b1', '#cb567c', '#9f3558', '#ffdfce'];
 const blossoms = [
@@ -53,7 +54,7 @@ let targetLight = 200;
 const clamp = value => Math.max(0, Math.min(1, value));
 
 function resize() {
-  const scale = Math.min(devicePixelRatio, 2);
+  const scale = Math.min(devicePixelRatio, touch.matches ? 1.5 : 2);
   canvas.width = Math.round(canvas.clientWidth * scale);
   canvas.height = Math.round(canvas.clientHeight * scale);
   context.setTransform(canvas.width / 400, 0, 0, canvas.height / 600, 0, 0);
