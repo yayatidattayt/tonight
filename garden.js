@@ -8,9 +8,8 @@ const skip = document.querySelector('#skip');
 const letter = document.querySelector('#letter');
 const replay = document.querySelector('#replay');
 const note = document.querySelector('#note');
-const message = document.querySelector('#message');
-const stages = [...document.querySelectorAll('.phases li')];
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const bloomPace = 1.9;
 const colors = ['#ffc7d2', '#f495b1', '#cb567c', '#9f3558', '#ffdfce'];
 const blossoms = [
   [204, 197, 77], [279, 127, 58], [100, 172, 57], [313, 235, 72],
@@ -65,16 +64,6 @@ function setPhase(next) {
   phase = next;
   if (next === 4) finaleAt = performance.now() / 1000;
   scene.dataset.phase = next;
-  for (const [index, stage] of stages.entries()) {
-    stage.toggleAttribute('aria-current', index + 1 === next);
-  }
-  message.textContent = [
-    music.hasAttribute('src') ? 'Put your headphones on, love.' : 'I made you a bouquet, love.',
-    'First, a little rain.',
-    'Something is growing.',
-    'Here come your peonies.',
-    'Your favorites, always.'
-  ][next];
   start.hidden = next !== 0;
   skip.hidden = next === 0 || next === 4;
   letter.hidden = next !== 4;
@@ -113,9 +102,9 @@ function draw(time, elapsed) {
 
   if (phase === 3 || phase === 4) {
     context.font = '8px monospace';
-    const dissolve = 1 - clamp((elapsed - 11.2) / 1.8);
+    const dissolve = 1 - clamp((elapsed - 11.2) / 2.3);
     for (const petal of petals) {
-      const progress = clamp((elapsed - petal.time) / 1.1);
+      const progress = clamp((elapsed - petal.time) / 1.5);
       if (progress === 0 || dissolve === 0) continue;
       const drift = (1 - progress) ** 2 * 88;
       const shine = 1 - Math.min(.45, Math.abs(petal.x - light) / 620);
@@ -124,13 +113,13 @@ function draw(time, elapsed) {
       context.fillText(petal.glyph, petal.x + Math.cos(petal.angle) * drift, petal.y + Math.sin(petal.angle) * drift);
     }
   }
-  const burst = (time - finaleAt) / 3.4;
+  const burst = (time - finaleAt) / 5.6;
   if (phase === 4 && burst >= 0 && burst < 1) {
     for (const [index, mote] of motes.entries()) {
       const angle = index * 2.39996;
-      const distance = mote.speed * 3.4 * (1 - (1 - burst) ** 2);
+      const distance = mote.speed * 3.7 * (1 - (1 - burst) ** 2);
       const x = 202 + Math.cos(angle) * distance;
-      const y = 218 + Math.sin(angle) * distance + burst ** 2 * 160;
+      const y = 218 + Math.sin(angle) * distance + burst ** 2 * 205;
       context.save();
       context.translate(x, y);
       context.rotate(angle + burst * 4);
@@ -146,7 +135,7 @@ function draw(time, elapsed) {
 }
 
 function tick(now) {
-  const elapsed = started === null ? 0 : (now - started) / 1000;
+  const elapsed = started === null ? 0 : (now - started) / (1000 * bloomPace);
   if (started !== null) {
     const next = elapsed < 2.7 ? 1 : elapsed < 6 ? 2 : elapsed < 11.2 ? 3 : 4;
     setPhase(next);
@@ -180,6 +169,7 @@ function bloom() {
 }
 music.addEventListener('play', syncSound);
 music.addEventListener('pause', syncSound);
+music.addEventListener('ended', syncSound);
 music.addEventListener('error', () => { sound.hidden = true; });
 sound.addEventListener('click', () => {
   if (music.paused) playMusic();
@@ -193,7 +183,13 @@ start.addEventListener('click', () => {
   bloom();
 });
 skip.addEventListener('click', finish);
-replay.addEventListener('click', bloom);
+replay.addEventListener('click', () => {
+  if (!music.paused || music.ended) {
+    music.currentTime = 0;
+    playMusic();
+  }
+  bloom();
+});
 letter.addEventListener('click', () => note.showModal());
 document.querySelector('#close').addEventListener('click', () => note.close());
 note.addEventListener('click', event => {

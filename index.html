@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#100911">
   <title>‎</title>
   <link rel="preload" as="image" href="assets/peonies.jpg">
-  <link rel="stylesheet" href="style.css">
-  <script src="garden.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=puii2">
+  <script src="garden.js?v=puii2" defer></script>
 </head>
 <body>
   <main class="scene" data-phase="0">
@@ -22,7 +22,6 @@
     </div>
     <section class="copy" aria-labelledby="headline">
       <h1 id="headline">I grew these<br><em>for you.</em></h1>
-      <p id="message" aria-live="polite">Put your headphones on, love.</p>
       <div class="actions">
         <button id="start" class="primary" type="button">Make them bloom <span aria-hidden="true">↗</span></button>
         <button id="skip" class="quiet" type="button" hidden>Skip to bouquet</button>
@@ -31,21 +30,18 @@
       </div>
     </section>
     <footer class="bottom">
-      <ol class="phases" aria-label="Bloom stages">
-        <li data-step="1"><i></i>Rain</li><li data-step="2"><i></i>Roots</li><li data-step="3"><i></i>Petals</li><li data-step="4"><i></i>In bloom</li>
-      </ol>
       <span class="track" role="status">Harvey <span aria-hidden="true">·</span> Her’s</span>
     </footer>
   </main>
   <dialog id="note" aria-labelledby="salutation">
     <button id="close" class="quiet close" type="button" aria-label="Close letter">×</button>
     <div class="seal" aria-hidden="true">✿</div>
-    <h2 id="salutation">My love,</h2>
-    <p>I know how much you love peonies. So I wanted to make you some you could come back to whenever you wanted flowers.</p>
-    <p>I love that I can see a peony now and think of you before I think of anything else.</p>
-    <p class="signoff">I love you. <span aria-hidden="true">♡</span></p>
+    <h2 id="salutation">Dear Puii,</h2>
+    <p>I know peonies are your favorite, so I made you a bouquet you can come back to whenever you feel like seeing them.</p>
+    <p class="signoff">Hope these make you smile.</p>
   </dialog>
   <audio id="music" preload="none" src="assets/harvey.mp3"></audio>
 </body>
 </html>
+
 
