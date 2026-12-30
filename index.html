@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100911">
+  <title>‎</title>
+  <link rel="preload" as="image" href="assets/peonies.jpg">
+  <link rel="stylesheet" href="style.css">
+  <script src="garden.js" defer></script>
+</head>
+<body>
+  <main class="scene" data-phase="0">
+    <div class="atmosphere" aria-hidden="true"></div>
+    <header class="top"><span class="dedication"><span class="mark" aria-hidden="true">✿</span>for mampuiii</span><button id="sound" class="quiet" type="button" aria-pressed="false" hidden>♫ <span>Play music</span></button></header>
+    <div class="art" aria-hidden="true">
+      <div class="halo"></div>
+      <div class="bloom-ring"></div>
+      <div class="bloom-ring outer"></div>
+      <img id="bouquet" class="bouquet" src="assets/peonies.jpg" alt="">
+      <canvas id="garden"></canvas>
+    </div>
+    <section class="copy" aria-labelledby="headline">
+      <h1 id="headline">I grew these<br><em>for you.</em></h1>
+      <p id="message" aria-live="polite">I made you a bouquet, love.</p>
+      <div class="actions">
+        <button id="start" class="primary" type="button">Make them bloom <span aria-hidden="true">↗</span></button>
+        <button id="skip" class="quiet" type="button" hidden>Skip to bouquet</button>
+        <button id="letter" class="primary" type="button" hidden>Open your letter <span aria-hidden="true">↗</span></button>
+        <button id="replay" class="quiet" type="button" hidden>Bloom again</button>
+      </div>
+    </section>
+    <footer class="bottom">
+      <ol class="phases" aria-label="Bloom stages">
+        <li data-step="1"><i></i>Rain</li><li data-step="2"><i></i>Roots</li><li data-step="3"><i></i>Petals</li><li data-step="4"><i></i>In bloom</li>
+      </ol>
+    </footer>
+  </main>
+  <dialog id="note" aria-labelledby="salutation">
+    <button id="close" class="quiet close" type="button" aria-label="Close letter">×</button>
+    <div class="seal" aria-hidden="true">✿</div>
+    <h2 id="salutation">My love,</h2>
+    <p>I know how much you love peonies. So I wanted to make you some you could come back to whenever you wanted flowers.</p>
+    <p>I love that I can see a peony now and think of you before I think of anything else.</p>
+    <p class="signoff">I love you. <span aria-hidden="true">♡</span></p>
+  </dialog>
+  <audio id="music" preload="none" loop></audio>
+</body>
+</html>
+
